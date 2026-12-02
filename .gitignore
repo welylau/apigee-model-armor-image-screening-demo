@@ -1,0 +1,28 @@
+# --- local-only publish helpers (hold real values; never commit) ---
+sanitize.sh
+restore.sh
+.sanitize.map
+.sanitize.map.example
+.sanitize.state
+.sanitize.state.tmp.*
+.sanitize.allow
+
+# --- secrets / env ---
+.env
+.env.*
+!.env.example
+*.pem
+*-key.json
+
+# --- runtime data & local work ---
+*.log
+scratch/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.vscode/
+.idea/
+*.zip
+*.tar.gz

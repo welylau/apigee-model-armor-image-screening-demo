@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apigee X — Model Armor Image Screening</title>
+  <link rel="icon" type="image/svg+xml" href="https://www.gstatic.com/bricks/image/b45728f17bf88494b25d78a9fb27ae538e6eb4a06a972f6502b7410ff714532d.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ===================== HEADER (house style) ===================== -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="cloud-logos-wrapper">
+          <div class="logo-item" title="Google Cloud">
+            <img src="assets/google-cloud.png" alt="Google Cloud" class="gcp-logo-img">
+            <span class="gcp-name">Google Cloud</span>
+          </div>
+          <div class="brand-divider"></div>
+          <div class="logo-item apigee-brand" title="Apigee API Management">
+            <img src="assets/apigee-logo.svg" alt="" class="apigee-svg" width="24" height="24">
+            <span class="apigee-name">Apigee <strong class="x-accent">X</strong></span>
+          </div>
+        </div>
+        <div class="brand-divider"></div>
+        <div class="brand-title-area">
+          <div class="brand-title">
+            <span>Model Armor Image Screening</span>
+            <span class="brand-badge">Demo</span>
+          </div>
+          <span class="brand-subtitle">Apigee X + Model Armor + Gemini</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="lead">Every image goes to <strong>Model Armor</strong> first. Only clean images reach <strong>Gemini</strong>.</p>
+      <!-- 1. Pick -->
+      <section class="card" aria-labelledby="pickTitle">
+        <h2 class="card-title" id="pickTitle"><span class="step">1</span>Pick an image</h2>
+        <div class="samples" id="samples"></div>
+      </section>
+
+      <div class="two-col">
+        <!-- 2. Screen -->
+        <section class="card" aria-labelledby="screenTitle">
+          <h2 class="card-title" id="screenTitle"><span class="step">2</span>Send it through Apigee</h2>
+          <div class="preview">
+            <img id="previewImg" alt="Selected image" class="is-hidden">
+            <span class="preview-empty" id="previewEmpty">No image selected</span>
+          </div>
+          <p class="preview-name mono" id="previewName"></p>
+          <button type="button" class="run-btn" id="runBtn" disabled>Screen image</button>
+        </section>
+
+        <!-- 3. Result -->
+        <section class="card" aria-labelledby="resultTitle" aria-live="polite">
+          <h2 class="card-title" id="resultTitle"><span class="step">3</span>Result</h2>
+          <div class="verdict verdict-idle" id="verdict">
+            <span class="verdict-label" id="verdictLabel">Waiting</span>
+            <span class="verdict-reason" id="verdictReason">Pick an image and press Screen image.</span>
+          </div>
+          <div class="metrics mono">
+            <span>Model Armor <strong id="mArmor">–</strong></span>
+            <span>Total <strong id="mTotal">–</strong></span>
+            <span>HTTP <strong id="mHttp">–</strong></span>
+          </div>
+          <div class="answer">
+            <div class="answer-title">Gemini's answer</div>
+            <p class="answer-text" id="answerText">–</p>
+          </div>
+          <details class="raw">
+            <summary>What Apigee sent to Model Armor</summary>
+            <pre id="rawRequest">–</pre>
+          </details>
+          <details class="raw">
+            <summary>What Model Armor returned</summary>
+            <pre id="rawResult">–</pre>
+          </details>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

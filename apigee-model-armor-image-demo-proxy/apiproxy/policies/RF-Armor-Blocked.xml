@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RaiseFault continueOnError="false" enabled="true" name="RF-Armor-Blocked">
+    <DisplayName>400 Blocked by Model Armor</DisplayName>
+    <!-- Runs when Model Armor found a match, or did not finish cleanly. X-Armor-Result says which. -->
+    <FaultResponse>
+        <Set>
+            <Headers>
+                <Header name="X-Armor-Verdict">blocked</Header>
+                <Header name="X-Armor-Result">overall={armor.match}; invocation={armor.invocation}; rai={armor.rai}; pi_and_jailbreak={armor.pi_and_jailbreak}; malicious_uris={armor.malicious_uris}; sdp={armor.sdp}</Header>
+                <Header name="X-Armor-Sdp-InfoTypes">{armor.sdp_info_types}</Header>
+                <Header name="X-Armor-Time-Ns">{apigee.metrics.policy.SC-Model-Armor.timeTaken}</Header>
+            </Headers>
+            <Payload contentType="application/json">{"error":{"code":400,"status":"BLOCKED_BY_MODEL_ARMOR","message":"Model Armor did not clear this image, so it was not sent to the model."}}</Payload>
+            <StatusCode>400</StatusCode>
+            <ReasonPhrase>Bad Request</ReasonPhrase>
+        </Set>
+    </FaultResponse>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</RaiseFault>

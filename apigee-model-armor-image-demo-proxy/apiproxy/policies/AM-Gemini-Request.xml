@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="AM-Gemini-Request">
+    <DisplayName>Build Gemini Request (Screened Image Only)</DisplayName>
+    <!-- The body is rebuilt from the screened image plus a fixed instruction, so nothing
+         that Model Armor did not see (extra text or images) can reach the model. -->
+    <AssignVariable>
+        <Name>target.copy.pathsuffix</Name>
+        <Value>false</Value>
+    </AssignVariable>
+    <Remove>
+        <Headers>
+            <Header name="x-api-key"/>
+        </Headers>
+    </Remove>
+    <Set>
+        <Payload contentType="application/json">{"contents":[{"role":"user","parts":[{"text":"Describe this image in one or two short sentences."},{"inlineData":{"mimeType":"{escapeJSON(image.mime)}","data":"{escapeJSON(image.data)}"}}]}],"generationConfig":{"maxOutputTokens":256}}</Payload>
+    </Set>
+    <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+    <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="true" enabled="true" name="AM-Armor-Headers">
+    <DisplayName>Add Model Armor Result Headers</DisplayName>
+    <!-- On an allowed image the body stays Gemini's own response; the screening result travels in headers. -->
+    <Set>
+        <Headers>
+            <Header name="X-Armor-Verdict">allowed</Header>
+            <Header name="X-Armor-Result">overall={armor.match}; invocation={armor.invocation}; rai={armor.rai}; pi_and_jailbreak={armor.pi_and_jailbreak}; malicious_uris={armor.malicious_uris}; sdp={armor.sdp}</Header>
+            <Header name="X-Armor-Time-Ns">{apigee.metrics.policy.SC-Model-Armor.timeTaken}</Header>
+        </Headers>
+    </Set>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+    <AssignTo createNew="false" transport="http" type="response"/>
+</AssignMessage>

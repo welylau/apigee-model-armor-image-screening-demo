@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables continueOnError="false" enabled="true" name="EV-Image">
+    <DisplayName>Extract Image from Request</DisplayName>
+    <!-- The request is a Gemini generateContent body whose first part is the image.
+         No image part: the policy faults and nothing goes any further. -->
+    <Source clearPayload="false">request</Source>
+    <JSONPayload>
+        <Variable name="mime" type="string">
+            <JSONPath>$.contents[0].parts[0].inlineData.mimeType</JSONPath>
+        </Variable>
+        <Variable name="data" type="string">
+            <JSONPath>$.contents[0].parts[0].inlineData.data</JSONPath>
+        </Variable>
+    </JSONPayload>
+    <VariablePrefix>image</VariablePrefix>
+    <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</ExtractVariables>

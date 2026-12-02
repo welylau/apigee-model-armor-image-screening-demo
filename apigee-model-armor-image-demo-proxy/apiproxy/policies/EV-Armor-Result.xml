@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ExtractVariables continueOnError="false" enabled="true" name="EV-Armor-Result">
+    <DisplayName>Read Model Armor Result</DisplayName>
+    <!-- armor.match and armor.invocation decide allow / block (see the condition in proxies/default.xml).
+         The per-filter states are only reported back to the caller. A missing value stays empty,
+         and an empty armor.match or armor.invocation blocks the request. -->
+    <Source clearPayload="false">armorResponse</Source>
+    <JSONPayload>
+        <Variable name="match" type="string">
+            <JSONPath>$.sanitizationResult.filterMatchState</JSONPath>
+        </Variable>
+        <Variable name="invocation" type="string">
+            <JSONPath>$.sanitizationResult.invocationResult</JSONPath>
+        </Variable>
+        <Variable name="rai" type="string">
+            <JSONPath>$.sanitizationResult.filterResults.rai.raiFilterResult.matchState</JSONPath>
+        </Variable>
+        <Variable name="pi_and_jailbreak" type="string">
+            <JSONPath>$.sanitizationResult.filterResults.pi_and_jailbreak.piAndJailbreakFilterResult.matchState</JSONPath>
+        </Variable>
+        <Variable name="malicious_uris" type="string">
+            <JSONPath>$.sanitizationResult.filterResults.malicious_uris.maliciousUriFilterResult.matchState</JSONPath>
+        </Variable>
+        <Variable name="sdp" type="string">
+            <JSONPath>$.sanitizationResult.filterResults.sdp.sdpFilterResult.inspectResult.matchState</JSONPath>
+        </Variable>
+        <Variable name="sdp_info_types" type="string">
+            <JSONPath>$.sanitizationResult.filterResults.sdp.sdpFilterResult.inspectResult.findings[*].infoType</JSONPath>
+        </Variable>
+    </JSONPayload>
+    <VariablePrefix>armor</VariablePrefix>
+    <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+</ExtractVariables>

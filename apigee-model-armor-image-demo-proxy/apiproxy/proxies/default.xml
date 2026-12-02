@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+    <PreFlow name="PreFlow">
+        <Request>
+            <!-- 1. Who is calling (x-api-key) -->
+            <Step>
+                <Name>VA-Verify-API-Key</Name>
+            </Step>
+            <!-- 2. Take the image out of the Gemini request body -->
+            <Step>
+                <Name>EV-Image</Name>
+            </Step>
+            <!-- 3. Ask Model Armor about the image -->
+            <Step>
+                <Name>SC-Model-Armor</Name>
+            </Step>
+            <!-- 4. Read Model Armor's answer -->
+            <Step>
+                <Name>EV-Armor-Result</Name>
+            </Step>
+            <!-- 5. Anything other than a clean, complete result stops here. Gemini is not called. -->
+            <Step>
+                <Condition>(armor.match != "NO_MATCH_FOUND") or (armor.invocation != "SUCCESS")</Condition>
+                <Name>RF-Armor-Blocked</Name>
+            </Step>
+        </Request>
+        <Response>
+            <!-- 7. Tell the caller what Model Armor decided -->
+            <Step>
+                <Name>AM-Armor-Headers</Name>
+            </Step>
+        </Response>
+    </PreFlow>
+    <HTTPProxyConnection>
+        <BasePath>/apigee-model-armor-image-demo</BasePath>
+    </HTTPProxyConnection>
+    <RouteRule name="default">
+        <TargetEndpoint>default</TargetEndpoint>
+    </RouteRule>
+</ProxyEndpoint>

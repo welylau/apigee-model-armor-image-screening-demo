@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceCallout continueOnError="false" enabled="true" name="SC-Model-Armor">
+    <DisplayName>Model Armor: sanitizeUserPrompt (image)</DisplayName>
+    <!-- The image goes to Model Armor as userPromptData.byteItem (byteDataType IMAGE).
+         Model Armor reads the text in the picture and runs the template's filters on it.
+         Non-2xx or timeout: the policy faults and nothing is forwarded. -->
+    <Request variable="armorRequest">
+        <Set>
+            <Payload contentType="application/json">{"userPromptData":{"byteItem":{"byteDataType":"IMAGE","byteData":"{escapeJSON(image.data)}"}}}</Payload>
+            <Verb>POST</Verb>
+        </Set>
+        <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+    </Request>
+    <Response>armorResponse</Response>
+    <!-- An image usually takes 1-2 s; allow for slow spikes. -->
+    <Timeout>25000</Timeout>
+    <HTTPTargetConnection>
+        <!-- Token of the proxy's deployment service account (needs roles/modelarmor.user). -->
+        <Authentication>
+            <GoogleAccessToken>
+                <Scopes>
+                    <Scope>https://www.googleapis.com/auth/cloud-platform</Scope>
+                </Scopes>
+            </GoogleAccessToken>
+        </Authentication>
+        <!-- Multi-region endpoint: image screening needs us / eu / global. -->
+        <URL>https://modelarmor.{propertyset.demo.armor_location}.rep.googleapis.com/v1/projects/{propertyset.demo.project}/locations/{propertyset.demo.armor_location}/templates/{propertyset.demo.armor_template}:sanitizeUserPrompt</URL>
+    </HTTPTargetConnection>
+</ServiceCallout>

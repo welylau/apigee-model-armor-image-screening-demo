@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy revision="1" name="apigee-model-armor-image-demo-proxy">
+    <Basepaths>/apigee-model-armor-image-demo</Basepaths>
+    <ConfigurationVersion majorVersion="4" minorVersion="0"/>
+    <DisplayName>apigee-model-armor-image-demo-proxy</DisplayName>
+    <Description>Model Armor Image Screening: API key, Model Armor sanitizeUserPrompt on the image (byteItem IMAGE), then Gemini on Vertex AI only if the image is clean</Description>
+    <Policies>
+        <Policy>VA-Verify-API-Key</Policy>
+        <Policy>EV-Image</Policy>
+        <Policy>SC-Model-Armor</Policy>
+        <Policy>EV-Armor-Result</Policy>
+        <Policy>RF-Armor-Blocked</Policy>
+        <Policy>AM-Gemini-Request</Policy>
+        <Policy>AM-Armor-Headers</Policy>
+    </Policies>
+    <ProxyEndpoints>
+        <ProxyEndpoint>default</ProxyEndpoint>
+    </ProxyEndpoints>
+    <Resources>
+        <Resource>properties://demo.properties</Resource>
+    </Resources>
+    <TargetEndpoints>
+        <TargetEndpoint>default</TargetEndpoint>
+    </TargetEndpoints>
+</APIProxy>

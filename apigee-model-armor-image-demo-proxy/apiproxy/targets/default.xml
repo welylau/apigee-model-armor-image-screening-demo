@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TargetEndpoint name="default">
+    <PreFlow name="PreFlow">
+        <Request>
+            <!-- 6. Only clean images get here: send the image to Gemini with a fixed instruction -->
+            <Step>
+                <Name>AM-Gemini-Request</Name>
+            </Step>
+        </Request>
+    </PreFlow>
+    <HTTPTargetConnection>
+        <!-- Token of the deploy-time service account (apigeecli apis deploy -s <SA>);
+             the SA needs roles/aiplatform.user. -->
+        <Authentication>
+            <GoogleAccessToken>
+                <Scopes>
+                    <Scope>https://www.googleapis.com/auth/cloud-platform</Scope>
+                </Scopes>
+            </GoogleAccessToken>
+        </Authentication>
+        <!-- Project and model come from resources/properties/demo.properties -->
+        <URL>https://aiplatform.googleapis.com/v1/projects/{propertyset.demo.project}/locations/global/publishers/google/models/{propertyset.demo.model}:generateContent</URL>
+    </HTTPTargetConnection>
+</TargetEndpoint>
